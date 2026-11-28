@@ -1,5 +1,20 @@
 # Sitio web de KNAYVS
 
+> 🌐 **Publicada en: https://min3caract1.github.io/knayvs/**
+> Repositorio: https://github.com/min3caract1/knayvs (cuenta de GitHub `min3caract1`).
+>
+> **Para subir cambios** (después de editar algo en esta carpeta), en PowerShell:
+> ```powershell
+> cd "C:\Users\Kevin Madrid\Documents\KNAYVS GAME\sitio-web"
+> ```
+> ```powershell
+> powershell -ExecutionPolicy Bypass -File publicar.ps1 "que cambiaste"
+> ```
+> El script copia todo a `C:\Users\Kevin Madrid\knayvs-web` (la copia que va a GitHub), lo guarda y lo
+> sube. En 1–2 minutos se ve en la página. Usa Git y GitHub CLI portátiles de
+> `C:\Users\Kevin Madrid\herramientas`; si algún día dice que no hay sesión, ejecuta
+> `& 'C:\Users\Kevin Madrid\herramientas\gh\bin\gh.exe' auth login --web` y autoriza con el código.
+
 Página oficial de la banda: datos, discos (con reproductores de Spotify), **el videojuego jugable**,
 trayectoria, galería, videos, publicaciones de Instagram, merch (próximamente) y contacto.
 Es un sitio "estático": puros archivos HTML/CSS/JS, sin servidor ni base de datos, así que se puede
