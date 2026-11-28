@@ -471,6 +471,55 @@ kbd {
   .volumen input { width: 84px; }
 }
 
+/* Modo inmersivo (celular o pantalla completa): solo el juego, de orilla a orilla.
+   Se respetan las orillas "seguras" (muesca de la cámara, barra de inicio del iPhone). */
+body.inmersivo .barra-jugar { display: none; }
+body.inmersivo .zona-juego { position: fixed; inset: 0; }
+body.inmersivo .zona-juego iframe {
+  top: env(safe-area-inset-top, 0px); left: env(safe-area-inset-left, 0px);
+  width: calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  height: calc(100% - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+}
+.boton-flotante {
+  position: absolute; z-index: 4; display: grid; place-items: center;
+  top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left));
+  width: 40px; height: 40px; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 2px solid rgba(244, 239, 230, 0.6); background: rgba(17, 17, 20, 0.55);
+  color: var(--crema); font: 700 1.1rem var(--texto); opacity: 0.8;
+}
+
+/* Portada del celular: un toque y a jugar */
+.portada {
+  position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; overflow-y: auto;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+           max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255, 73, 55, 0.35), transparent 60%),
+    var(--negro);
+}
+.portada-caja { display: grid; justify-items: center; gap: 14px; text-align: center; max-width: 440px; }
+.portada-titulo {
+  margin: 0; font-family: var(--titulo); text-transform: uppercase; line-height: 0.9;
+  font-size: clamp(3rem, 14vw, 5rem); color: var(--coral); text-shadow: 4px 4px 0 var(--azul);
+}
+.portada-titulo span { display: block; color: var(--crema); font-size: 0.42em; letter-spacing: 0.12em; text-shadow: none; }
+.boton--grande { font-size: 1.35rem; padding: 16px 44px; }
+.portada-nota { margin: 0; font-size: 0.9rem; opacity: 0.75; }
+.controles-audio--portada { justify-content: center; }
+.portada-ios {
+  margin: 0; font-size: 0.85rem; line-height: 1.4; padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.08); border-left: 4px solid var(--lima);
+}
+.portada-salir { font-size: 0.9rem; opacity: 0.8; }
+/* Con la portada abierta no hace falta el aviso de girar */
+body.con-portada .girar { display: none !important; }
+/* Celular en horizontal: portada más compacta */
+@media (max-height: 460px) {
+  .portada-caja { gap: 8px; }
+  .portada-titulo { font-size: 2.6rem; }
+  .boton--grande { font-size: 1.1rem; padding: 12px 36px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

@@ -1,0 +1,16 @@
+{
+  "name": "Knayvs: La Gira",
+  "short_name": "Knayvs",
+  "description": "El videojuego de la banda Knayvs (garage, surf, punk desde Culiacán).",
+  "lang": "es-MX",
+  "start_url": "jugar.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#111114",
+  "theme_color": "#111114",
+  "icons": [
+    { "src": "juego/index.apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "juego/index.icon.png", "sizes": "128x128", "type": "image/png" }
+  ]
+}

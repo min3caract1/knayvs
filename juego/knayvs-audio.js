@@ -41,6 +41,9 @@
     if (!document.hidden) despertar();
   });
 
+  // La página (jugar.html) lo llama al tocar "Jugar"
+  window.knayvsDespertarAudio = despertar;
+
   // Para revisar desde la consola: estado del audio del juego
   window.knayvsEstadoAudio = function () {
     return contextos.map(function (c) { return c.state; });

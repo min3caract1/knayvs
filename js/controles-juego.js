@@ -5,9 +5,15 @@
    - Juego -> página: el juego avisa con postMessage cuando cambias el sonido
      desde su menú de pausa, y los botones de la página se actualizan.
    Los ajustes se guardan en el navegador para la próxima visita.
+   Cada control puede ser un elemento o una lista (por ejemplo, los de la
+   barra de arriba y los de la portada del celular), y todos se sincronizan.
    ================================================================== */
 
 function conectarControlesAudio({ obtenerMarco, botonMusica, deslizador, textoVolumen }) {
+  const lista = (x) => (Array.isArray(x) ? x : [x]).filter(Boolean);
+  const botones = lista(botonMusica);
+  const deslizadores = lista(deslizador);
+  const textos = lista(textoVolumen);
   let estado = { musica: true, volumen: 0.8 };
   try {
     const guardado = JSON.parse(localStorage.getItem("knayvs-audio"));
@@ -15,11 +21,14 @@ function conectarControlesAudio({ obtenerMarco, botonMusica, deslizador, textoVo
   } catch (e) { /* sin almacenamiento: usamos lo de fábrica */ }
 
   function pintar() {
-    botonMusica.textContent = estado.musica ? "♪ Música: sí" : "♪ Música: no";
-    botonMusica.setAttribute("aria-pressed", String(estado.musica));
-    botonMusica.classList.toggle("apagado", !estado.musica);
-    deslizador.value = Math.round(estado.volumen * 100);
-    textoVolumen.textContent = Math.round(estado.volumen * 100) + "%";
+    const porciento = Math.round(estado.volumen * 100);
+    botones.forEach((b) => {
+      b.textContent = estado.musica ? "♪ Música: sí" : "♪ Música: no";
+      b.setAttribute("aria-pressed", String(estado.musica));
+      b.classList.toggle("apagado", !estado.musica);
+    });
+    deslizadores.forEach((d) => { d.value = porciento; });
+    textos.forEach((t) => { t.textContent = porciento + "%"; });
   }
 
   function guardar() {
@@ -39,14 +48,14 @@ function conectarControlesAudio({ obtenerMarco, botonMusica, deslizador, textoVo
     return false;
   }
 
-  botonMusica.addEventListener("click", () => {
+  botones.forEach((b) => b.addEventListener("click", () => {
     estado.musica = !estado.musica;
     pintar(); guardar(); enviar();
-  });
-  deslizador.addEventListener("input", () => {
-    estado.volumen = Number(deslizador.value) / 100;
+  }));
+  deslizadores.forEach((d) => d.addEventListener("input", () => {
+    estado.volumen = Number(d.value) / 100;
     pintar(); guardar(); enviar();
-  });
+  }));
 
   // El juego avisa cuando cambias el sonido desde su pausa
   window.addEventListener("message", (e) => {

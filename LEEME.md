@@ -23,7 +23,13 @@ publicar **gratis**.
 ```
 sitio-web/
 ├─ index.html            ⭐ todo el contenido (cada sección tiene un comentario arriba)
-├─ jugar.html            pantalla dedicada para jugar (la abre el celular al tocar "Jugar")
+├─ jugar.html            pantalla dedicada para jugar (la abre el celular al tocar "Jugar").
+│                        En celular muestra una portada: un toque y el juego se abre en
+│                        pantalla completa y en horizontal. Si sales de pantalla completa
+│                        (botón "atrás"), el juego se pausa y vuelve la portada.
+│                        En iPhone (no deja pantalla completa) el juego llena la pantalla y
+│                        el botón ☰ abre el menú; pueden "Agregar a inicio" para jugar como app.
+├─ manifest.webmanifest  datos para "Agregar a inicio" (abre jugar.html como app, horizontal)
 ├─ css/estilos.css       colores y diseño (los colores están hasta arriba, en :root)
 ├─ js/sitio.js           menú, botón "Jugar", videos, galería y publicaciones de Instagram
 ├─ js/controles-juego.js botón de música y volumen (se sincroniza con la pausa del juego)

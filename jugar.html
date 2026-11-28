@@ -6,6 +6,13 @@
   <title>Jugar · Knayvs: La Gira</title>
   <meta name="description" content="Juega Knayvs: La Gira, el videojuego de la banda Knayvs, en tu navegador o celular.">
   <meta name="theme-color" content="#111114">
+  <!-- Si lo agregan a la pantalla de inicio del celular, abre como app en pantalla completa -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Knayvs">
+  <link rel="apple-touch-icon" href="juego/index.apple-touch-icon.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +21,9 @@
 </head>
 <body class="pagina-juego">
 
-<!-- Pantalla dedicada para jugar (la usa el celular al tocar "Jugar") -->
+<!-- Pantalla dedicada para jugar (la usa el celular al tocar "Jugar").
+     En la computadora se ve la barra de arriba; en el celular el juego
+     se abre en pantalla completa con un toque (ver "Portada" abajo). -->
 <header class="barra-jugar">
   <a class="boton boton--claro boton--chico" href="index.html#juego">← Volver</a>
   <span class="titulo-jugar">KNAYVS: LA GIRA</span>
@@ -33,43 +42,192 @@
 <main class="zona-juego">
   <iframe id="juego" src="juego/index.html" title="Knayvs: La Gira"
           allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+
+  <!-- Botoncito para abrir el menú cuando no hay pantalla completa (iPhone) -->
+  <button class="boton-flotante" type="button" id="boton-flotante" aria-label="Menú del juego" hidden>☰</button>
+
   <div class="girar" id="girar" role="dialog" aria-label="Gira tu celular">
     <div class="girar-icono" aria-hidden="true"></div>
     <p class="girar-titulo">Gira tu celular</p>
     <p>El juego se ve mucho mejor en horizontal.</p>
     <button class="boton boton--coral" type="button" id="jugar-asi">Jugar así</button>
   </div>
+
+  <!-- Portada para celular: un toque y el juego se abre en pantalla completa.
+       También aparece si sales de pantalla completa (el juego se pausa). -->
+  <div class="portada" id="portada" role="dialog" aria-label="Knayvs: La Gira" hidden>
+    <div class="portada-caja">
+      <p class="portada-titulo">Knayvs<span>La Gira</span></p>
+      <button class="boton boton--coral boton--grande" type="button" id="boton-jugar">▶ Jugar</button>
+      <p class="portada-nota" id="portada-nota">Se abre en pantalla completa.</p>
+      <div class="controles-audio controles-audio--portada">
+        <button class="boton boton--claro boton--chico" type="button" id="boton-musica-portada" aria-pressed="true">♪ Música: sí</button>
+        <label class="volumen">
+          <span class="solo-lectores">Volumen</span>
+          <span aria-hidden="true">🔊</span>
+          <input type="range" id="volumen-portada" min="0" max="100" step="5" value="80" aria-label="Volumen del juego">
+          <span id="volumen-portada-texto">80%</span>
+        </label>
+      </div>
+      <p class="portada-ios" id="portada-ios" hidden>
+        En iPhone, para jugar en pantalla completa: toca <b>Compartir</b> y luego
+        <b>Agregar a inicio</b>. Se abre como app.
+      </p>
+      <a class="portada-salir" href="index.html#juego">← Volver al sitio</a>
+    </div>
+  </div>
 </main>
 
 <script src="js/controles-juego.js"></script>
 <script>
   const marco = document.getElementById("juego");
+  const cuerpo = document.body;
+  const raiz = document.documentElement;
+  const portada = document.getElementById("portada");
+  const botonJugar = document.getElementById("boton-jugar");
+  const flotante = document.getElementById("boton-flotante");
+  const botonCompleta = document.getElementById("boton-completa");
+
+  // ¿Celular o tablet? ¿El navegador deja usar pantalla completa?
+  const esMovil = matchMedia("(pointer: coarse)").matches;
+  const puedeCompleta = Boolean(raiz.requestFullscreen || raiz.webkitRequestFullscreen);
+  const esApp = matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches || navigator.standalone === true;
+  const esIOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
   conectarControlesAudio({
     obtenerMarco: () => marco,
-    botonMusica: document.getElementById("boton-musica"),
-    deslizador: document.getElementById("volumen"),
-    textoVolumen: document.getElementById("volumen-texto"),
+    botonMusica: [document.getElementById("boton-musica"), document.getElementById("boton-musica-portada")],
+    deslizador: [document.getElementById("volumen"), document.getElementById("volumen-portada")],
+    textoVolumen: [document.getElementById("volumen-texto"), document.getElementById("volumen-portada-texto")],
   });
-  marco.addEventListener("load", () => enfocarJuego(marco));
+  marco.addEventListener("load", () => { if (portada.hidden) enfocarJuego(marco); });
 
-  // Pantalla completa (en Android además fija la pantalla en horizontal)
-  const botonCompleta = document.getElementById("boton-completa");
-  const raiz = document.documentElement;
-  if (raiz.requestFullscreen || raiz.webkitRequestFullscreen) botonCompleta.hidden = false;
-  botonCompleta.addEventListener("click", async () => {
+  // ---------- Pantalla completa ----------
+  function enPantallaCompleta() {
+    return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+
+  // Se llama directo desde un toque (los navegadores solo dejan así)
+  function pedirPantallaCompleta() {
+    let promesa = Promise.resolve();
     try {
-      if (document.fullscreenElement) { await document.exitFullscreen(); return; }
-      await (raiz.requestFullscreen ? raiz.requestFullscreen() : raiz.webkitRequestFullscreen());
-      if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape").catch(() => {});
+      if (!enPantallaCompleta()) {
+        if (raiz.requestFullscreen) promesa = raiz.requestFullscreen({ navigationUI: "hide" });
+        else if (raiz.webkitRequestFullscreen) raiz.webkitRequestFullscreen();
+      }
     } catch (e) { /* el navegador no lo permite */ }
+    // En Android, ya en pantalla completa, se queda fijo en horizontal
+    return Promise.resolve(promesa).catch(() => {}).then(() => {
+      if (esMovil && enPantallaCompleta() && screen.orientation && screen.orientation.lock) {
+        return screen.orientation.lock("landscape").catch(() => {});
+      }
+    });
+  }
+
+  function salirDePantallaCompleta() {
+    if (document.exitFullscreen) return document.exitFullscreen().catch(() => {});
+    if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+  }
+
+  // ---------- El juego ----------
+  function pausarJuego() {
+    try {
+      const juego = marco.contentWindow;
+      if (juego && typeof juego.knayvsPausar === "function") juego.knayvsPausar();
+    } catch (e) { /* el juego todavía no carga */ }
+  }
+
+  function despertarAudio() {
+    try {
+      const juego = marco.contentWindow;
+      if (juego && typeof juego.knayvsDespertarAudio === "function") juego.knayvsDespertarAudio();
+    } catch (e) {}
+  }
+
+  // ---------- Portada (celular) ----------
+  function mostrarPortada(texto) {
+    botonJugar.textContent = texto;
+    portada.hidden = false;
+    cuerpo.classList.add("con-portada");
+    actualizarFlotante();
+  }
+
+  function ocultarPortada() {
+    portada.hidden = true;
+    cuerpo.classList.remove("con-portada");
+  }
+
+  // Un toque: modo inmersivo + pantalla completa + horizontal
+  function entrarAlJuego() {
+    const promesa = pedirPantallaCompleta();   // primero, mientras dura el "permiso" del toque
+    cuerpo.classList.add("inmersivo");
+    ocultarPortada();
+    despertarAudio();
+    enfocarJuego(marco);
+    promesa.then(actualizarFlotante);
+    actualizarFlotante();
+  }
+
+  function actualizarFlotante() {
+    flotante.hidden = !(esMovil && cuerpo.classList.contains("inmersivo") && portada.hidden && !enPantallaCompleta());
+  }
+
+  botonJugar.addEventListener("click", entrarAlJuego);
+
+  flotante.addEventListener("click", () => {
+    pausarJuego();
+    mostrarPortada("▶ Seguir jugando");
+  });
+
+  function alCambiarPantallaCompleta() {
+    if (enPantallaCompleta()) {
+      cuerpo.classList.add("inmersivo");
+    } else if (esMovil) {
+      // Saliste de pantalla completa (botón "atrás" o gesto): pausa y portada
+      pausarJuego();
+      mostrarPortada("▶ Seguir jugando");
+    } else {
+      cuerpo.classList.remove("inmersivo");
+      enfocarJuego(marco);
+    }
+    botonCompleta.textContent = enPantallaCompleta() ? "Salir de pantalla completa" : "Pantalla completa";
+    actualizarFlotante();
+  }
+  document.addEventListener("fullscreenchange", alCambiarPantallaCompleta);
+  document.addEventListener("webkitfullscreenchange", alCambiarPantallaCompleta);
+
+  // Si cambias de app o de pestaña, el juego se pausa
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pausarJuego(); });
+
+  // Botón de la barra (computadora): entra y sale de pantalla completa
+  if (puedeCompleta) botonCompleta.hidden = false;
+  botonCompleta.addEventListener("click", () => {
+    if (enPantallaCompleta()) { salirDePantallaCompleta(); return; }
+    pedirPantallaCompleta();
+    cuerpo.classList.add("inmersivo");
     enfocarJuego(marco);
   });
 
   // Aviso de "gira tu celular" (se puede ignorar)
   document.getElementById("jugar-asi").addEventListener("click", () => {
-    document.body.classList.add("sin-aviso-girar");
+    cuerpo.classList.add("sin-aviso-girar");
     enfocarJuego(marco);
   });
+
+  // ---------- Al abrir la página ----------
+  if (esMovil) {
+    if (esApp) {
+      // Abierto desde la pantalla de inicio: ya es pantalla completa
+      cuerpo.classList.add("inmersivo");
+      actualizarFlotante();
+    } else {
+      document.getElementById("portada-nota").textContent = puedeCompleta
+        ? "Se abre en pantalla completa y en horizontal."
+        : "Pon tu celular en horizontal.";
+      document.getElementById("portada-ios").hidden = !(esIOS && !puedeCompleta);
+      mostrarPortada("▶ Jugar");
+    }
+  }
 </script>
 </body>
 </html>

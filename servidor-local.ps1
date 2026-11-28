@@ -13,7 +13,7 @@ $tipos = @{
     ".json" = "application/json"; ".svg" = "image/svg+xml"; ".png" = "image/png"; ".jpg" = "image/jpeg"
     ".jpeg" = "image/jpeg"; ".webp" = "image/webp"; ".ico" = "image/x-icon"; ".wasm" = "application/wasm"
     ".pck" = "application/octet-stream"; ".txt" = "text/plain; charset=utf-8"; ".md" = "text/plain; charset=utf-8"
-    ".ogg" = "audio/ogg"; ".mp3" = "audio/mpeg"
+    ".ogg" = "audio/ogg"; ".mp3" = "audio/mpeg"; ".webmanifest" = "application/manifest+json"
 }
 
 $listener = New-Object System.Net.HttpListener
