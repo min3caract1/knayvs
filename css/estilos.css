@@ -213,10 +213,14 @@ a { color: inherit; }
 }
 .integrante:hover { transform: rotate(-1.5deg) translateY(-4px); }
 .integrante-color {
-  height: 96px; display: grid; place-items: center; border-bottom: 3px solid var(--negro);
-  font-family: var(--titulo); font-size: 3.4rem; color: var(--crema);
-  -webkit-text-stroke: 2px var(--negro);
+  height: 150px; display: grid; place-items: end center; border-bottom: 3px solid var(--negro);
+  overflow: hidden;
 }
+.integrante-color img {
+  width: 96px; height: 136px; image-rendering: pixelated; margin-bottom: 4px;
+  transition: transform 0.15s;
+}
+.integrante:hover .integrante-color img { transform: translateY(-4px) rotate(-3deg); }
 .integrante h3 { font-family: var(--titulo); font-weight: 400; font-size: 1.5rem; margin: 12px 14px 0; line-height: 1.1; }
 .integrante .rol { margin: 4px 14px 0; font-weight: 700; color: var(--azul); text-transform: uppercase; font-size: 0.85rem; }
 .integrante .juego { margin: 8px 14px 0; font-size: 0.85rem; }
