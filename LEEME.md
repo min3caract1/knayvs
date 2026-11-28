@@ -1,0 +1,107 @@
+# Sitio web de KNAYVS
+
+Página oficial de la banda: datos, discos (con reproductores de Spotify), **el videojuego jugable**,
+trayectoria, galería, videos, publicaciones de Instagram, merch (próximamente) y contacto.
+Es un sitio "estático": puros archivos HTML/CSS/JS, sin servidor ni base de datos, así que se puede
+publicar **gratis**.
+
+```
+sitio-web/
+├─ index.html            ⭐ todo el contenido (cada sección tiene un comentario arriba)
+├─ css/estilos.css       colores y diseño (los colores están hasta arriba, en :root)
+├─ js/sitio.js           menú, botón "Jugar", videos, galería y publicaciones de Instagram
+├─ img/                  fotos del presskit (optimizadas), capturas del juego y arte
+├─ juego/                el videojuego exportado desde Godot (no se edita a mano)
+├─ favicon.svg           ícono de la pestaña (la K de Knayvs)
+└─ servidor-local.ps1    para ver la página en tu PC
+```
+
+---
+
+## 1. Verla en tu computadora
+Abrir `index.html` con doble clic **no** sirve: el juego necesita un servidor. En PowerShell:
+
+```powershell
+cd "C:\Users\Kevin Madrid\Documents\KNAYVS GAME\sitio-web"
+```
+```powershell
+powershell -ExecutionPolicy Bypass -File servidor-local.ps1
+```
+
+Luego abre **http://localhost:8080** en tu navegador. Para detenerlo: `Ctrl + C`.
+
+---
+
+## 2. Cambiar contenido
+
+| Quiero cambiar… | Dónde |
+|---|---|
+| Textos, bio, integrantes, trayectoria | `index.html` (busca la sección por su comentario, ej. `TRAYECTORIA`) |
+| Agregar un hito a la trayectoria | Copia un bloque `<li class="hito">…</li>` y cambia fecha y texto |
+| Fotos de la galería | Pon la foto en `img/` y copia un `<figure>…</figure>` en la sección `FOTOS` |
+| Videos de YouTube | En `data-video="…"` pon el id del video (lo que va después de `watch?v=`) |
+| Publicaciones de Instagram | En `js/sitio.js`, agrega los links a la lista `PUBLICACIONES_INSTAGRAM` |
+| Discos de Spotify | En el `<iframe>` de cada disco, cambia el id del álbum en el link |
+| Colores | Arriba de `css/estilos.css` (`--coral`, `--azul`, `--lima`…) |
+| Botón del APK de Android | En `index.html`, botón `boton-apk`: pon el link y borra `aria-disabled="true"` |
+
+**Actualizar el juego:** en Godot, *Proyecto → Exportar → Web → Exportar proyecto*
+(destino `sitio-web/juego/index.html`). Se reemplaza solo.
+
+---
+
+## 3. Publicarla gratis en internet
+
+El juego pesa ~110 MB (el archivo más grande, `juego/index.pck`, pesa 73 MB), así que hace falta un
+hosting que acepte archivos de más de 25 MB. Estas dos opciones son gratis y sirven:
+
+### Opción A — GitHub Pages (recomendada)
+1. Crea una cuenta gratis en **github.com**.
+2. Instala **GitHub Desktop** (gratis). La página web de GitHub solo deja subir archivos de 25 MB
+   desde el navegador, y el juego pesa más; GitHub Desktop sí los sube (hasta 100 MB por archivo).
+3. En GitHub Desktop: *File → New repository*, nombre `knayvs`, y como carpeta elige una copia de
+   `sitio-web` (o la misma carpeta). *Publish repository* (que sea **público**).
+4. En github.com, en el repositorio: *Settings → Pages → Branch: main / (root) → Save*.
+5. En un par de minutos queda en `https://TU-USUARIO.github.io/knayvs/`.
+Para actualizar: cambias archivos → en GitHub Desktop *Commit* y *Push*.
+
+### Opción B — Netlify
+1. Entra a **app.netlify.com/drop** (con cuenta gratis).
+2. Arrastra la carpeta `sitio-web` completa a la página.
+3. Te da un link como `https://knayvs.netlify.app` (puedes cambiar el nombre en *Site settings*).
+Si algún archivo es rechazado por tamaño, usa la opción A.
+
+> ❌ **Cloudflare Pages no sirve** para esta página: limita cada archivo a 25 MB y el juego pesa más.
+
+### Dominio propio (opcional)
+Un dominio como `knayvs.com` o `knayvs.mx` cuesta aprox. $15–25 USD al año (Porkbun, Namecheap,
+Cloudflare, o Akky para `.mx`). Se conecta a GitHub Pages o Netlify desde sus ajustes de "Custom domain".
+
+### El APK de Android y el juego en itch.io
+El APK (~126 MB) pesa más de lo que GitHub deja por archivo. Súbelo gratis a **itch.io**
+(*Upload new project → tipo "Downloadable"*), copia el link de descarga y ponlo en el botón
+`boton-apk` de `index.html`. En itch.io también pueden subir la versión web del juego
+(un ZIP de la carpeta `juego/`) para que más gente lo encuentre.
+
+---
+
+## 4. Merch (cuando estén listos)
+La sección **Merch** ya tiene las tarjetas de producto con el sello "Próximamente" y botones para apartar
+por Instagram o correo. Para vender en línea sin programar nada:
+
+| Opción | Costo | Cómo se conecta a la página |
+|---|---|---|
+| **Mercado Pago – Link de pago** | Sin mensualidad, comisión por venta | Cada producto con un botón "Comprar" que abre su link |
+| **Stripe – Payment Links** | Sin mensualidad, comisión por venta | Igual: un link por producto |
+| **Tienda Nube** | Plan gratis disponible | Tienda aparte; enlázala desde el botón de Merch |
+| **Shopify** | Mensualidad | Tienda completa (inventario, envíos); se puede usar su "Buy Button" |
+
+Para empezar, lo más fácil es **Mercado Pago o Stripe**: cambian "Próximamente" por el precio y el
+botón por el link de pago. El envío y el inventario lo manejan ustedes.
+
+---
+
+## 5. Antes de publicar, revisen
+- Que los textos de la **trayectoria** estén bien (las fechas salieron del presskit; agreguen tocadas y fechas que falten).
+- El **correo de contacto** (`knivesbanda@gmail.com`, el del presskit) va a quedar público.
+- Las fotos son las del presskit; si algún integrante prefiere que no salga alguna, solo quítenla de la galería.

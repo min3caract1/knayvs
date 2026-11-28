@@ -1,0 +1,6 @@
+Esta carpeta la llena Godot al exportar el juego para navegador:
+  Proyecto > Exportar > "Web" > Exportar proyecto  (destino: sitio-web/juego/index.html)
+
+No edites estos archivos a mano: cada vez que cambies el juego, vuelve a exportar
+y se reemplazan solos. La página principal (sitio-web/index.html) muestra este
+juego dentro de una ventana con el botón "Jugar".

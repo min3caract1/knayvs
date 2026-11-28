@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" preserveAspectRatio="none">
+  <!-- Garabato de plumón azul (como el arte del presskit) -->
+  <g fill="none" stroke="#1a2bb8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 70 C90 40 170 52 250 36 C300 28 350 40 372 54" stroke-width="26"/>
+    <path d="M18 104 C110 88 200 98 290 80 C330 72 362 78 386 92" stroke-width="30"/>
+    <path d="M26 140 C120 124 220 136 300 118 C340 110 370 118 382 130" stroke-width="28"/>
+    <path d="M44 176 C130 164 210 174 286 160 C320 154 344 160 360 168" stroke-width="24"/>
+    <path d="M70 52 L330 62 M40 120 L370 104 M60 156 L340 146" stroke-width="18"/>
+  </g>
+  <g fill="none" stroke="#0e1a80" stroke-width="3" stroke-linecap="round">
+    <path d="M60 80 L140 70 M200 112 L270 100 M90 150 L150 144 M250 60 L320 54"/>
+  </g>
+</svg>
