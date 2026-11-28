@@ -23,10 +23,14 @@ publicar **gratis**.
 ```
 sitio-web/
 ├─ index.html            ⭐ todo el contenido (cada sección tiene un comentario arriba)
+├─ jugar.html            pantalla dedicada para jugar (la abre el celular al tocar "Jugar")
 ├─ css/estilos.css       colores y diseño (los colores están hasta arriba, en :root)
 ├─ js/sitio.js           menú, botón "Jugar", videos, galería y publicaciones de Instagram
+├─ js/controles-juego.js botón de música y volumen (se sincroniza con la pausa del juego)
 ├─ img/                  fotos del presskit (optimizadas), capturas del juego y arte
 ├─ juego/                el videojuego exportado desde Godot (no se edita a mano)
+│  └─ knayvs-audio.js    arreglo para que el audio suene en celulares — NO lo borres
+│                        (Godot no lo genera; el juego lo carga desde el preset "Web")
 ├─ favicon.svg           ícono de la pestaña (la K de Knayvs)
 └─ servidor-local.ps1    para ver la página en tu PC
 ```
