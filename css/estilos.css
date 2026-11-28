@@ -419,6 +419,58 @@ kbd {
 .pie { background: var(--negro); color: var(--plata); padding: 28px 0; font-size: 0.9rem; }
 .pie .contenedor { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
+/* ------------------------------------------------------------------
+   Controles de música y volumen del juego
+   ------------------------------------------------------------------ */
+.boton--chico { padding: 7px 12px; font-size: 0.8rem; box-shadow: 3px 3px 0 var(--azul); }
+.controles-audio { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.controles-audio .apagado { background: var(--plata); color: var(--negro); text-decoration: line-through; }
+.volumen {
+  display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.08); border: 2px solid var(--plata); padding: 4px 10px; color: var(--crema);
+}
+.volumen input { width: 110px; accent-color: var(--lima); }
+.volumen #volumen-texto, .volumen [id$="volumen-texto"] { min-width: 3.2em; text-align: right; }
+.juego-audio { margin-top: 14px; }
+
+/* ------------------------------------------------------------------
+   Pantalla dedicada para jugar (jugar.html)
+   ------------------------------------------------------------------ */
+.pagina-juego { background: var(--negro); color: var(--crema); height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.pagina-juego::after { display: none; }   /* sin grano encima del juego (el juego ya trae el suyo) */
+.barra-jugar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 6px max(10px, env(safe-area-inset-right)) 6px max(10px, env(safe-area-inset-left));
+  background: var(--negro); border-bottom: 3px solid var(--coral);
+}
+.titulo-jugar { font-family: var(--titulo); font-size: 1.3rem; letter-spacing: 0.04em; }
+.zona-juego { flex: 1; position: relative; min-height: 0; background: #000; }
+.zona-juego iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.girar {
+  position: absolute; inset: 0; display: none; place-content: center; text-align: center; gap: 10px;
+  background: rgba(13, 16, 48, 0.94); padding: 24px; z-index: 5;
+}
+.girar-titulo { font-family: var(--titulo); font-size: 2.2rem; margin: 0; text-transform: uppercase; }
+.girar p { margin: 0; }
+.girar .boton { justify-self: center; margin-top: 8px; }
+.girar-icono {
+  width: 54px; height: 90px; border: 5px solid var(--crema); border-radius: 10px; justify-self: center;
+  animation: girar-celular 2s ease-in-out infinite;
+}
+@keyframes girar-celular { 0%, 20% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+/* En celular vertical aparece el aviso; en horizontal desaparece solo */
+@media (orientation: portrait) and (pointer: coarse) {
+  body:not(.sin-aviso-girar) .girar { display: grid; }
+}
+/* Celular en horizontal: barra más delgada para dejarle espacio al juego */
+@media (max-height: 500px) {
+  .titulo-jugar { display: none; }
+  .barra-jugar { padding-top: 3px; padding-bottom: 3px; }
+  .boton--chico { padding: 5px 9px; font-size: 0.72rem; }
+  .volumen { padding: 2px 8px; font-size: 0.75rem; }
+  .volumen input { width: 84px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

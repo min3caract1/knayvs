@@ -51,7 +51,14 @@ const botonJugar = document.getElementById("boton-jugar");
 const botonCompleta = document.getElementById("boton-pantalla-completa");
 let marcoJuego = null;
 
+// En celular el juego se abre en su propia pantalla (más grande y en horizontal)
+const esCelular = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 820;
+
 botonJugar.addEventListener("click", () => {
+  if (esCelular) {
+    location.href = "jugar.html";
+    return;
+  }
   marcoJuego = document.createElement("iframe");
   marcoJuego.src = "juego/index.html";
   marcoJuego.title = "Knayvs: La Gira";
@@ -61,18 +68,15 @@ botonJugar.addEventListener("click", () => {
   botonJugar.remove();
   botonCompleta.hidden = false;
   // Al cargar, el teclado va directo al juego (sin tener que darle clic)
-  marcoJuego.addEventListener("load", () => {
-    const enfocar = () => {
-      marcoJuego.focus();
-      try {
-        const lienzo = marcoJuego.contentDocument.querySelector("canvas");
-        if (lienzo) lienzo.focus();
-      } catch (e) { /* si el juego viniera de otro dominio, basta con darle clic */ }
-    };
-    enfocar();
-    setTimeout(enfocar, 1500);
-    setTimeout(enfocar, 4000);
-  });
+  marcoJuego.addEventListener("load", () => enfocarJuego(marcoJuego));
+});
+
+// Música sí/no y volumen (se sincronizan con la pausa del juego)
+conectarControlesAudio({
+  obtenerMarco: () => marcoJuego,
+  botonMusica: document.getElementById("boton-musica"),
+  deslizador: document.getElementById("volumen"),
+  textoVolumen: document.getElementById("volumen-texto"),
 });
 
 botonCompleta.addEventListener("click", () => {

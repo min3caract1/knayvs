@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jugar · Knayvs: La Gira</title>
+  <meta name="description" content="Juega Knayvs: La Gira, el videojuego de la banda Knayvs, en tu navegador o celular.">
+  <meta name="theme-color" content="#111114">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-juego">
+
+<!-- Pantalla dedicada para jugar (la usa el celular al tocar "Jugar") -->
+<header class="barra-jugar">
+  <a class="boton boton--claro boton--chico" href="index.html#juego">← Volver</a>
+  <span class="titulo-jugar">KNAYVS: LA GIRA</span>
+  <div class="controles-audio">
+    <button class="boton boton--coral boton--chico" type="button" id="boton-musica" aria-pressed="true">♪ Música: sí</button>
+    <label class="volumen">
+      <span class="solo-lectores">Volumen</span>
+      <span aria-hidden="true">🔊</span>
+      <input type="range" id="volumen" min="0" max="100" step="5" value="80" aria-label="Volumen del juego">
+      <span id="volumen-texto">80%</span>
+    </label>
+    <button class="boton boton--chico" type="button" id="boton-completa" hidden>Pantalla completa</button>
+  </div>
+</header>
+
+<main class="zona-juego">
+  <iframe id="juego" src="juego/index.html" title="Knayvs: La Gira"
+          allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+  <div class="girar" id="girar" role="dialog" aria-label="Gira tu celular">
+    <div class="girar-icono" aria-hidden="true"></div>
+    <p class="girar-titulo">Gira tu celular</p>
+    <p>El juego se ve mucho mejor en horizontal.</p>
+    <button class="boton boton--coral" type="button" id="jugar-asi">Jugar así</button>
+  </div>
+</main>
+
+<script src="js/controles-juego.js"></script>
+<script>
+  const marco = document.getElementById("juego");
+  conectarControlesAudio({
+    obtenerMarco: () => marco,
+    botonMusica: document.getElementById("boton-musica"),
+    deslizador: document.getElementById("volumen"),
+    textoVolumen: document.getElementById("volumen-texto"),
+  });
+  marco.addEventListener("load", () => enfocarJuego(marco));
+
+  // Pantalla completa (en Android además fija la pantalla en horizontal)
+  const botonCompleta = document.getElementById("boton-completa");
+  const raiz = document.documentElement;
+  if (raiz.requestFullscreen || raiz.webkitRequestFullscreen) botonCompleta.hidden = false;
+  botonCompleta.addEventListener("click", async () => {
+    try {
+      if (document.fullscreenElement) { await document.exitFullscreen(); return; }
+      await (raiz.requestFullscreen ? raiz.requestFullscreen() : raiz.webkitRequestFullscreen());
+      if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape").catch(() => {});
+    } catch (e) { /* el navegador no lo permite */ }
+    enfocarJuego(marco);
+  });
+
+  // Aviso de "gira tu celular" (se puede ignorar)
+  document.getElementById("jugar-asi").addEventListener("click", () => {
+    document.body.classList.add("sin-aviso-girar");
+    enfocarJuego(marco);
+  });
+</script>
+</body>
+</html>

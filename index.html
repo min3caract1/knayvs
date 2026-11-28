@@ -189,13 +189,23 @@
           <button class="jugar" id="boton-jugar" type="button">
             <span class="icono" aria-hidden="true"></span>
             Jugar La Gira
-            <small>Se juega aquí mismo · la primera carga pesa ~110 MB</small>
+            <small>En la compu se juega aquí mismo · en el celular abre su propia pantalla · la primera carga pesa ~110 MB</small>
           </button>
           <noscript><p style="position:absolute;bottom:8px;left:8px;color:#fff">Activa JavaScript para jugar.</p></noscript>
         </div>
+        <!-- Música sí/no y volumen del juego (se sincronizan con el menú de pausa del juego) -->
+        <div class="controles-audio juego-audio">
+          <button class="boton boton--coral boton--chico" type="button" id="boton-musica" aria-pressed="true">♪ Música: sí</button>
+          <label class="volumen">
+            <span class="solo-lectores">Volumen</span>
+            <span aria-hidden="true">🔊</span>
+            <input type="range" id="volumen" min="0" max="100" step="5" value="80" aria-label="Volumen del juego">
+            <span id="volumen-texto">80%</span>
+          </label>
+        </div>
         <div class="barra-juego">
           <button class="boton boton--coral" type="button" id="boton-pantalla-completa" hidden>Pantalla completa</button>
-          <a class="boton boton--claro" href="juego/index.html" target="_blank" rel="noopener">Abrir en otra pestaña</a>
+          <a class="boton boton--claro" href="jugar.html">Pantalla de juego</a>
           <!-- Cuando suban el APK (por ejemplo a itch.io o GitHub Releases), pongan el link aquí
                y quiten aria-disabled. El APK pesa ~126 MB, demasiado para subirlo junto con la página. -->
           <a class="boton boton--lima" href="#juego" aria-disabled="true" id="boton-apk">APK Android · próximamente</a>
@@ -215,7 +225,8 @@
           <p><kbd>A</kbd> <kbd>D</kbd> o flechas: moverse</p>
           <p><kbd>Espacio</kbd>: saltar · <kbd>J</kbd>: habilidad</p>
           <p><kbd>Tab</kbd>: cambiar integrante · <kbd>Esc</kbd>: pausa</p>
-          <p>En celular aparecen botones táctiles. También funciona con control.</p>
+          <p>En celular se abre en su propia pantalla, con botones táctiles. También funciona con control.</p>
+          <p>Sonido: en la pausa, <kbd>B</kbd> apaga la música y <kbd>-</kbd> <kbd>+</kbd> cambian el volumen.</p>
         </div>
       </div>
     </div>
@@ -402,6 +413,7 @@
   </div>
 </footer>
 
+<script src="js/controles-juego.js"></script>
 <script src="js/sitio.js"></script>
 </body>
 </html>
