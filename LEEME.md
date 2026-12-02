@@ -68,7 +68,7 @@ Luego abre **http://localhost:8080** en tu navegador. Para detenerlo: `Ctrl + C`
 | Publicaciones de Instagram | En `js/sitio.js`, agrega los links a la lista `PUBLICACIONES_INSTAGRAM` |
 | Discos de Spotify | En el `<iframe>` de cada disco, cambia el id del álbum en el link |
 | Colores | Arriba de `css/estilos.css` (`--coral`, `--azul`, `--lima`…) |
-| Botón del APK de Android | En `index.html`, botón `boton-apk`: pon el link y borra `aria-disabled="true"` |
+| Botones de descarga (APK y PC) | En `index.html`, bloque `DESCARGAS` (solo cambia los tamaños si cambian; los links no) |
 
 **Actualizar el juego:** en Godot, *Proyecto → Exportar → Web → Exportar proyecto*
 (destino `sitio-web/juego/index.html`). Se reemplaza solo.
@@ -102,11 +102,31 @@ Si algún archivo es rechazado por tamaño, usa la opción A.
 Un dominio como `knayvs.com` o `knayvs.mx` cuesta aprox. $15–25 USD al año (Porkbun, Namecheap,
 Cloudflare, o Akky para `.mx`). Se conecta a GitHub Pages o Netlify desde sus ajustes de "Custom domain".
 
-### El APK de Android y el juego en itch.io
-El APK (~126 MB) pesa más de lo que GitHub deja por archivo. Súbelo gratis a **itch.io**
-(*Upload new project → tipo "Downloadable"*), copia el link de descarga y ponlo en el botón
-`boton-apk` de `index.html`. En itch.io también pueden subir la versión web del juego
-(un ZIP de la carpeta `juego/`) para que más gente lo encuentre.
+### Descargas: APK de Android e instalador de PC
+Los dos pesan más de lo que GitHub deja meter junto con la página, así que están en
+**GitHub Releases**: https://github.com/min3caract1/knayvs/releases
+Los botones de la sección del juego usan links `.../releases/latest/download/NOMBRE`, que siempre
+bajan la versión más nueva.
+
+**Subir una versión nueva del juego** (después de cambiar algo en Godot):
+1. **Web:** en Godot, *Proyecto → Exportar → Web* (como siempre).
+2. **Android:** sube `version/code` y `version/name` en el preset "Android" y exporta a
+   `C:\Users\Kevin Madrid\KnayvsAPK\Knayvs_La_Gira.apk`.
+3. **PC:** exporta el preset "Windows" (queda en `C:\Users\Kevin Madrid\KnayvsPC\juego\`), cambia
+   `AppVersion` en `instalador\knayvs.iss` y genera el instalador:
+   ```powershell
+   & "C:\Users\Kevin Madrid\herramientas\InnoSetup6\ISCC.exe" "C:\Users\Kevin Madrid\Documents\KNAYVS GAME\instalador\knayvs.iss"
+   ```
+4. **Súbelos** como versión nueva (cambia `v1.5` por el número que toque). Los nombres de archivo
+   deben ser **los mismos** para que los botones de la página sigan funcionando:
+   ```powershell
+   & "C:\Users\Kevin Madrid\herramientas\gh\bin\gh.exe" release create v1.5 "C:\Users\Kevin Madrid\KnayvsAPK\Knayvs_La_Gira.apk" "C:\Users\Kevin Madrid\KnayvsPC\Knayvs_La_Gira_Instalador.exe" --repo min3caract1/knayvs --title "Knayvs: La Gira 1.5" --notes "Qué cambió"
+   ```
+5. Si cambiaron los tamaños, actualízalos en el bloque `DESCARGAS` de `index.html` y publica la página.
+
+> El instalador de PC no tiene firma digital (cuesta dinero cada año), por eso Windows muestra
+> "Windows protegió tu PC" la primera vez: se continúa con *Más información → Ejecutar de todas formas*.
+> También pueden subir el juego a **itch.io** para que más gente lo encuentre.
 
 ---
 

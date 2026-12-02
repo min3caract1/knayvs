@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KNAYVS · garage, surf, punk desde Culiacán</title>
+  <title>KNAYVS · Garage Surf-Punk desde Culiacán, Sinaloa 🍅</title>
   <meta name="description" content="Knayvs: banda de garage, surf y punk de Culiacán, Sinaloa. Escucha Savir Samall y Sencillamente, juega Knayvs: La Gira y conoce nuestra trayectoria.">
   <meta name="theme-color" content="#ff4937">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -11,7 +11,7 @@
   <!-- Vista previa al compartir el link en redes -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://min3caract1.github.io/knayvs/">
-  <meta property="og:title" content="KNAYVS · garage, surf, punk desde Culiacán">
+  <meta property="og:title" content="KNAYVS · Garage Surf-Punk desde Culiacán, Sinaloa 🍅">
   <meta property="og:description" content="Escucha nuestros discos, juega Knayvs: La Gira y síguenos en redes.">
   <meta property="og:image" content="https://min3caract1.github.io/knayvs/img/compartir.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -56,10 +56,10 @@
       <span class="etiqueta">Culiacán, Sinaloa · desde 2025</span>
       <h1 class="hero-nombre">KNAYV<span>S</span></h1>
       <p class="hero-generos">garage · surf · punk</p>
-      <p class="hero-lugar">Lo-fi, ruidoso y en vivo. Dos discos, tres sencillos y un videojuego.</p>
+      <p class="hero-lugar">Lo-fi, ruidoso y en vivo. Dos discos, tres sencillos y ahora un videojuego :p.</p>
       <div class="botones">
         <a class="boton" href="https://open.spotify.com/artist/5QiEKFxaYtniQWGQj361yy" target="_blank" rel="noopener">Escúchanos en Spotify</a>
-        <a class="boton boton--claro" href="#juego">Juega La Gira</a>
+        <a class="boton boton--claro" href="#juego">Juega La Gira:</a>
       </div>
     </div>
     <div class="hero-arte">
@@ -90,7 +90,7 @@
       </div>
       <figure class="polaroid" style="transform: rotate(2deg)">
         <img src="img/banda.jpg" alt="Foto de grupo de Knayvs de noche, con destellos de luz de rollo" width="1336" height="1002" loading="lazy">
-        <figcaption>Culiacán de noche</figcaption>
+        <figcaption>Knayvs en "El Ruidajo", a finales de 2025</figcaption>
       </figure>
     </div>
 
@@ -206,9 +206,7 @@
         <div class="barra-juego">
           <button class="boton boton--coral" type="button" id="boton-pantalla-completa" hidden>Pantalla completa</button>
           <a class="boton boton--claro" href="jugar.html">Pantalla de juego</a>
-          <!-- Cuando suban el APK (por ejemplo a itch.io o GitHub Releases), pongan el link aquí
-               y quiten aria-disabled. El APK pesa ~126 MB, demasiado para subirlo junto con la página. -->
-          <a class="boton boton--lima" href="#juego" aria-disabled="true" id="boton-apk">APK Android · próximamente</a>
+          <a class="boton boton--lima" href="#descargas">Descargar</a>
         </div>
       </div>
       <div class="juego-datos">
@@ -220,6 +218,29 @@
           <li>Las 22 canciones de la banda: cada cartel pone su rola</li>
           <li>Churrumais, discos de oro y teles enojadas</li>
         </ul>
+        <!-- DESCARGAS: los archivos están en GitHub Releases (github.com/min3caract1/knayvs/releases).
+             Los links con "latest/download" siempre bajan la versión más nueva: si suben una versión
+             nueva con los MISMOS nombres de archivo, estos botones no se tienen que cambiar
+             (solo los tamaños, si cambian). Ver LEEME.md, "Subir una versión nueva del juego". -->
+        <div class="descargas" id="descargas">
+          <h3>Descárgalo</h3>
+          <div class="descargas-botones">
+            <a class="boton boton--lima" href="https://github.com/min3caract1/knayvs/releases/latest/download/Knayvs_La_Gira.apk">
+              ⬇ Android <small>APK · 126 MB</small></a>
+            <a class="boton boton--claro" href="https://github.com/min3caract1/knayvs/releases/latest/download/Knayvs_La_Gira_Instalador.exe">
+              ⬇ PC Windows <small>Instalador · 96 MB</small></a>
+          </div>
+          <details class="ayuda-descargas">
+            <summary>¿Cómo se instala?</summary>
+            <p><strong>Android 7 o más nuevo:</strong> abre el APK que descargaste. Si lo pide, permite
+              "instalar apps desconocidas" y toca <em>Instalar</em>. Si aparece Play Protect, elige
+              <em>Instalar de todas formas</em> (sale porque el juego no viene de la Play Store).</p>
+            <p><strong>Windows 10 u 11 (64 bits):</strong> abre el instalador. Si sale "Windows protegió tu PC",
+              toca <em>Más información</em> → <em>Ejecutar de todas formas</em>. Crea su acceso directo en el
+              escritorio y se desinstala desde <em>Configuración → Aplicaciones</em>.</p>
+            <p>¿iPhone? Juégalo aquí mismo en el navegador.</p>
+          </details>
+        </div>
         <div class="controles">
           <h3>Controles</h3>
           <p><kbd>A</kbd> <kbd>D</kbd> o flechas: moverse</p>
@@ -301,16 +322,16 @@
     <span class="etiqueta">05 · Fotos</span>
     <h2 class="titulo-seccion">Galería</h2>
     <div class="galeria" id="galeria">
-      <figure><button type="button"><img src="img/en-vivo-guitarra.jpg" alt="Kevin tocando la guitarra verde lima en vivo" width="708" height="435" loading="lazy"></button><figcaption>En vivo</figcaption></figure>
-      <figure><button type="button"><img src="img/tocada-en-casa.jpg" alt="La banda tocando en una casa con luces azules y moradas" width="1050" height="1400" loading="lazy"></button><figcaption>Tocada en casa</figcaption></figure>
-      <figure><button type="button"><img src="img/publico.jpg" alt="El público bailando en una tocada" width="795" height="1393" loading="lazy"></button><figcaption>El público</figcaption></figure>
-      <figure><button type="button"><img src="img/integrante-logo.jpg" alt="Integrante de la banda con el logo rojo de Knayvs" width="482" height="640" loading="lazy"></button><figcaption>Knayvs</figcaption></figure>
-      <figure><button type="button"><img src="img/en-vivo-luz.jpg" alt="Foto movida de la banda tocando con luz cálida" width="1050" height="1400" loading="lazy"></button><figcaption>Ruido</figcaption></figure>
-      <figure><button type="button"><img src="img/arte-tele.jpg" alt="Arte: una televisión vieja" width="863" height="863" loading="lazy"></button><figcaption>Arte</figcaption></figure>
-      <figure><button type="button"><img src="img/collage.jpg" alt="Collage de la banda con stickers" width="787" height="1400" loading="lazy"></button><figcaption>Collage</figcaption></figure>
-      <figure><button type="button"><img src="img/arte-resbaladilla.jpg" alt="Portada de Sencillamente: resbaladilla de parque de noche" width="862" height="859" loading="lazy"></button><figcaption>Portada · Sencillamente</figcaption></figure>
-      <figure><button type="button"><img src="img/lista-canciones.jpg" alt="Lista de canciones escrita a mano en el piso" width="750" height="1000" loading="lazy"></button><figcaption>Setlist</figcaption></figure>
-      <figure><button type="button"><img src="img/arte-perro.jpg" alt="Arte: un golden retriever sonriendo" width="702" height="701" loading="lazy"></button><figcaption>Arte</figcaption></figure>
+      <figure><button type="button"><img src="img/en-vivo-guitarra.jpg" alt="En vivo desde el TwinkFest del Ruidajo" width="708" height="435" loading="lazy"></button><figcaption>En vivo</figcaption></figure>
+      <figure><button type="button"><img src="img/tocada-en-casa.jpg" alt="La banda tocando en una casa con luces azules y moradas" width="1050" height="1400" loading="lazy"></button><figcaption>KAWAIIfest I</figcaption></figure>
+      <figure><button type="button"><img src="img/publico.jpg" alt="El público bailando en El Ruidajo" width="795" height="1393" loading="lazy"></button><figcaption>Presentes en el Ruidajo</figcaption></figure>
+      <figure><button type="button"><img src="img/integrante-logo.jpg" alt="Rolando Chistoson" width="482" height="640" loading="lazy"></button><figcaption>Estilo Knayvs :B</figcaption></figure>
+      <figure><button type="button"><img src="img/en-vivo-luz.jpg" alt="Tocada en los KAWAII" width="1050" height="1400" loading="lazy"></button><figcaption>Tocada en Estudios KAWAII</figcaption></figure>
+      <figure><button type="button"><img src="img/arte-tele.jpg" alt="Televisión" width="863" height="863" loading="lazy"></button><figcaption>Portada del Sencillo "Television"</figcaption></figure>
+      <figure><button type="button"><img src="img/collage.jpg" alt="Collage" width="787" height="1400" loading="lazy"></button><figcaption>Despues de tocar en El Ruidajo, Cristian tuvo que irse :p </figcaption></figure>
+      <figure><button type="button"><img src="img/arte-resbaladilla.jpg" alt="Portada de Sencillamente" width="862" height="859" loading="lazy"></button><figcaption>Portada · Sencillamente</figcaption></figure>
+      <figure><button type="button"><img src="img/lista-canciones.jpg" alt="Setlist de la primera vez tocando en El Ruidajo" width="750" height="1000" loading="lazy"></button><figcaption>Setlist</figcaption></figure>
+      <figure><button type="button"><img src="img/arte-perro.jpg" alt="Quisiera Ser de Oro Igual Que Tú" width="702" height="701" loading="lazy"></button><figcaption>Trabis en la portada del sencillo QSDOIT</figcaption></figure>
     </div>
   </div>
   <dialog class="visor" id="visor" aria-label="Foto ampliada">

@@ -84,12 +84,6 @@ botonCompleta.addEventListener("click", () => {
   (objetivo.requestFullscreen || objetivo.webkitRequestFullscreen || (() => {})).call(objetivo);
 });
 
-/* El botón del APK se desactiva mientras no tenga link */
-const botonApk = document.getElementById("boton-apk");
-botonApk.addEventListener("click", (e) => {
-  if (botonApk.getAttribute("aria-disabled") === "true") e.preventDefault();
-});
-
 /* ------------------------------------------------------------------
    Videos de YouTube: se ve la miniatura y el video carga al tocarlo
    (más rápido y sin cookies de YouTube hasta que le das play)
