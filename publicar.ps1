@@ -16,9 +16,19 @@ $destino = "C:\Users\Kevin Madrid\knayvs-web"
 $tools   = "C:\Users\Kevin Madrid\herramientas"
 $env:PATH = "$tools\git\cmd;$tools\gh\bin;$env:PATH"
 
-robocopy $origen $destino /MIR /XD .git /XF .gdignore .nojekyll /NFL /NDL /NJH /NJS /NP | Out-Null
+robocopy $origen $destino /MIR /XD .git "$destino\juego\musica" /XF .gdignore .nojekyll /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) {
     Write-Host "No se pudieron copiar los archivos (robocopy: $LASTEXITCODE)."
+    exit 1
+}
+
+# Las canciones van aparte del juego (juego/musica/<id>.ogg) para que la pagina
+# abra rapido: el juego baja cada una cuando le toca sonar. Se copian desde
+# la carpeta audio\musica del proyecto.
+$musica = Join-Path (Split-Path $origen -Parent) "audio\musica"
+robocopy $musica "$destino\juego\musica" *.ogg /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
+if ($LASTEXITCODE -ge 8) {
+    Write-Host "No se pudieron copiar las canciones (robocopy: $LASTEXITCODE)."
     exit 1
 }
 

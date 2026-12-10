@@ -4,3 +4,11 @@ Esta carpeta la llena Godot al exportar el juego para navegador:
 No edites estos archivos a mano: cada vez que cambies el juego, vuelve a exportar
 y se reemplazan solos. La página principal (sitio-web/index.html) muestra este
 juego dentro de una ventana con el botón "Jugar".
+
+Excepciones (Godot no las genera, no las borres):
+  knayvs-audio.js  hace que el audio suene en celulares.
+  knayvs-carga.js  pantalla de carga con porcentaje, avisos y botón "Reintentar".
+
+Las canciones NO van dentro del juego web (para que abra rápido). Al publicar,
+publicar.ps1 las copia de audio\musica a juego/musica/ en la copia que se sube,
+y el juego baja cada canción la primera vez que suena.

@@ -35,8 +35,11 @@ sitio-web/
 ├─ js/controles-juego.js botón de música y volumen (se sincroniza con la pausa del juego)
 ├─ img/                  fotos del presskit (optimizadas), capturas del juego y arte
 ├─ juego/                el videojuego exportado desde Godot (no se edita a mano)
-│  └─ knayvs-audio.js    arreglo para que el audio suene en celulares — NO lo borres
-│                        (Godot no lo genera; el juego lo carga desde el preset "Web")
+│  ├─ knayvs-audio.js    arreglo para que el audio suene en celulares — NO lo borres
+│  ├─ knayvs-carga.js    pantalla de carga (porcentaje, avisos y "Reintentar") — NO lo borres
+│  │                     (Godot no genera estos dos; el juego los carga desde el preset "Web")
+│  └─ musica/            NO está aquí: publicar.ps1 copia las canciones de audio\musica al subir
+│                        (el juego web baja cada canción cuando le toca sonar)
 ├─ favicon.svg           ícono de la pestaña (la K de Knayvs)
 └─ servidor-local.ps1    para ver la página en tu PC
 ```
@@ -72,13 +75,17 @@ Luego abre **http://localhost:8080** en tu navegador. Para detenerlo: `Ctrl + C`
 
 **Actualizar el juego:** en Godot, *Proyecto → Exportar → Web → Exportar proyecto*
 (destino `sitio-web/juego/index.html`). Se reemplaza solo.
+La versión web **no** lleva las canciones adentro (el preset "Web" excluye `audio/musica/*`) para
+que abra rápido: así la página descarga ~11 MB en lugar de ~81 MB. Las canciones se suben aparte
+con `publicar.ps1` y el juego baja cada una cuando le toca sonar. Si agregas una canción nueva,
+basta con ponerla en `audio\musica` y publicar.
 
 ---
 
 ## 3. Publicarla gratis en internet
 
-El juego pesa ~110 MB (el archivo más grande, `juego/index.pck`, pesa 73 MB), así que hace falta un
-hosting que acepte archivos de más de 25 MB. Estas dos opciones son gratis y sirven:
+El juego pesa ~110 MB con todo y canciones (el archivo más grande, `juego/index.wasm`, pesa 36 MB),
+así que hace falta un hosting que acepte archivos de más de 25 MB. Estas dos opciones son gratis y sirven:
 
 ### Opción A — GitHub Pages (recomendada)
 1. Crea una cuenta gratis en **github.com**.

@@ -29,7 +29,15 @@ try {
             $ruta = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath).TrimStart('/')
             if ($ruta -eq '' -or $ruta.EndsWith('/')) { $ruta += 'index.html' }
             $archivo = [IO.Path]::GetFullPath((Join-Path $Root $ruta))
-            if (-not $archivo.StartsWith($Root) -or -not (Test-Path -LiteralPath $archivo -PathType Leaf)) {
+            $permitido = $archivo.StartsWith($Root)
+            # Las canciones del juego (juego/musica/*.ogg) no se copian a sitio-web:
+            # se toman de la carpeta audio\musica del proyecto (publicar.ps1 las sube)
+            if ($ruta -like 'juego/musica/*' -and -not (Test-Path -LiteralPath $archivo -PathType Leaf)) {
+                $musica = Join-Path (Split-Path $Root -Parent) 'audio\musica'
+                $archivo = [IO.Path]::GetFullPath((Join-Path $musica (Split-Path $ruta -Leaf)))
+                $permitido = $archivo.StartsWith($musica)
+            }
+            if (-not $permitido -or -not (Test-Path -LiteralPath $archivo -PathType Leaf)) {
                 $res.StatusCode = 404
                 $bytes = [Text.Encoding]::UTF8.GetBytes("404 - no encontrado")
                 $res.OutputStream.Write($bytes, 0, $bytes.Length)
