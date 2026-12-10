@@ -44,7 +44,8 @@ const observador = new IntersectionObserver(
 document.querySelectorAll("main section[id]").forEach((s) => observador.observe(s));
 
 /* ------------------------------------------------------------------
-   Videojuego: solo se carga al presionar "Jugar" (pesa ~110 MB)
+   Videojuego: solo se carga al presionar "Jugar" (unos 9 MB; las
+   canciones se descargan aparte, cada una cuando le toca sonar)
    ------------------------------------------------------------------ */
 const pantalla = document.getElementById("pantalla-juego");
 const botonJugar = document.getElementById("boton-jugar");
