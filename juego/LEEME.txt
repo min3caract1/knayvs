@@ -8,6 +8,9 @@ juego dentro de una ventana con el botón "Jugar".
 Excepciones (Godot no las genera, no las borres):
   knayvs-audio.js  hace que el audio suene en celulares.
   knayvs-carga.js  pantalla de carga con porcentaje, avisos y botón "Reintentar".
+  knayvs-wasm.js   une los pedazos del motor (index.parte1.wasm, ...). Al publicar,
+                   publicar.ps1 parte index.wasm (36 MB) en pedazos de máximo 20 MB
+                   porque Cloudflare Pages no acepta archivos de más de 25 MB.
 
 Las canciones NO van dentro del juego web (para que abra rápido). Al publicar,
 publicar.ps1 las copia de audio\musica a juego/musica/ en la copia que se sube,

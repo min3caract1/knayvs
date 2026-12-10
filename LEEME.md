@@ -37,7 +37,8 @@ sitio-web/
 ├─ juego/                el videojuego exportado desde Godot (no se edita a mano)
 │  ├─ knayvs-audio.js    arreglo para que el audio suene en celulares — NO lo borres
 │  ├─ knayvs-carga.js    pantalla de carga (porcentaje, avisos y "Reintentar") — NO lo borres
-│  │                     (Godot no genera estos dos; el juego los carga desde el preset "Web")
+│  ├─ knayvs-wasm.js     une los pedazos del motor del juego (ver sección 3) — NO lo borres
+│  │                     (Godot no genera estos tres; el juego los carga desde el preset "Web")
 │  └─ musica/            NO está aquí: publicar.ps1 copia las canciones de audio\musica al subir
 │                        (el juego web baja cada canción cuando le toca sonar)
 ├─ favicon.svg           ícono de la pestaña (la K de Knayvs)
@@ -84,8 +85,14 @@ basta con ponerla en `audio\musica` y publicar.
 
 ## 3. Publicarla gratis en internet
 
-El juego pesa ~110 MB con todo y canciones (el archivo más grande, `juego/index.wasm`, pesa 36 MB),
-así que hace falta un hosting que acepte archivos de más de 25 MB. Estas dos opciones son gratis y sirven:
+El juego pesa ~110 MB con todo y canciones. El archivo más grande, `juego/index.wasm` (el motor),
+pesa 36 MB, pero `publicar.ps1` lo sube partido en pedazos de máximo 20 MB (`index.parte1.wasm`,
+`index.parte2.wasm`) y `juego/knayvs-wasm.js` los une en el navegador. Así la misma copia sirve en
+GitHub Pages y en Cloudflare Pages (que no acepta archivos de más de 25 MB).
+
+> ⚠️ **Desde principios de diciembre de 2026, con datos móviles de Telcel las páginas de GitHub Pages
+> no abren** (en iPhone sale "el servidor no responde"; con Wi-Fi u otras compañías sí abren). Por eso
+> conviene tener la página también en **Cloudflare Pages** (opción C) y compartir ese link.
 
 ### Opción A — GitHub Pages (recomendada)
 1. Crea una cuenta gratis en **github.com**.
@@ -103,7 +110,12 @@ Para actualizar: cambias archivos → en GitHub Desktop *Commit* y *Push*.
 3. Te da un link como `https://knayvs.netlify.app` (puedes cambiar el nombre en *Site settings*).
 Si algún archivo es rechazado por tamaño, usa la opción A.
 
-> ❌ **Cloudflare Pages no sirve** para esta página: limita cada archivo a 25 MB y el juego pesa más.
+### Opción C — Cloudflare Pages (conectada al mismo repositorio de GitHub)
+1. Crea una cuenta gratis en **dash.cloudflare.com**.
+2. *Workers & Pages → Create → Pages → Connect to Git*, autoriza GitHub y elige el repositorio `knayvs`.
+3. *Framework preset:* None · *Build command:* vacío · *Build output directory:* `/` → *Save and Deploy*.
+4. Queda en `https://NOMBRE.pages.dev`. Cada vez que corres `publicar.ps1` se actualiza solo
+   (GitHub Pages y Cloudflare al mismo tiempo).
 
 ### Dominio propio (opcional)
 Un dominio como `knayvs.com` o `knayvs.mx` cuesta aprox. $15–25 USD al año (Porkbun, Namecheap,
