@@ -1,13 +1,15 @@
 # ------------------------------------------------------------------
-#  Publica los cambios de esta carpeta (sitio-web) en internet:
-#      https://min3caract1.github.io/knayvs/
+#  Publica los cambios de esta carpeta (sitio-web) en internet, en los dos lugares:
+#      https://knayvs.pages.dev/          (Cloudflare Pages; abre tambien con Telcel)
+#      https://min3caract1.github.io/knayvs/  (GitHub Pages; Telcel la bloquea)
 #
 #  Uso, desde PowerShell en la carpeta sitio-web:
 #      powershell -ExecutionPolicy Bypass -File publicar.ps1 "que cambiaste"
 #
-#  Copia todo a C:\Users\Kevin Madrid\knayvs-web (la copia que se sube a GitHub,
+#  Copia todo a C:\Users\Kevin Madrid\knayvs-web (la copia que se sube,
 #  fuera de Documentos para que la proteccion de Windows no bloquee a Git),
-#  guarda los cambios y los sube. En 1-2 minutos se ve en la pagina.
+#  la sube a GitHub y despues a Cloudflare con Wrangler
+#  (C:\Users\Kevin Madrid\herramientas\wrangler).
 #
 #  Con -SoloPreparar copia todo a knayvs-web pero no lo sube (para probarlo
 #  antes con: servidor-local.ps1 -Root "C:\Users\Kevin Madrid\knayvs-web").
@@ -68,21 +70,55 @@ if ($LASTEXITCODE -ge 8) {
     exit 1
 }
 
+$errores = 0
+
+# 1) GitHub Pages
 Push-Location $destino
 try {
     git add -A
     $cambios = git status --porcelain
     if (-not $cambios) {
-        Write-Host "No hay cambios que publicar."
-        exit 0
+        Write-Host "GitHub: no hay cambios que subir."
+    } else {
+        git commit -q -m $Mensaje
+        git push -q
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "GitHub: no se pudo subir. Revisa tu internet o vuelve a iniciar sesion con: gh auth login"
+            $errores++
+        } else {
+            Write-Host "GitHub: listo. En 1-2 minutos se actualiza https://min3caract1.github.io/knayvs/"
+        }
     }
-    git commit -q -m $Mensaje
-    git push -q
-    if ($LASTEXITCODE -ne 0) {
-        Write-Host "No se pudo subir. Revisa tu internet o vuelve a iniciar sesion con: gh auth login"
-        exit 1
-    }
-    Write-Host "Listo! En 1-2 minutos se actualiza https://min3caract1.github.io/knayvs/"
 } finally {
     Pop-Location
 }
+
+# 2) Cloudflare Pages (https://knayvs.pages.dev), la que abre con datos de Telcel.
+# Wrangler solo sube los archivos que cambiaron. Corre desde su propia carpeta
+# porque guarda un cache donde se ejecuta y en Documentos Windows no lo deja.
+$wranglerDir = "$tools\wrangler"
+$wrangler = "$wranglerDir\node_modules\.bin\wrangler.cmd"
+if (-not (Test-Path $wrangler)) {
+    Write-Host "Cloudflare: no encontre Wrangler en $wranglerDir; no se subio."
+    $errores++
+} else {
+    $env:WRANGLER_SEND_METRICS = "false"
+    $env:WRANGLER_HIDE_BANNER = "true"
+    $env:CLOUDFLARE_ACCOUNT_ID = "5de5b5d6a4d916557ef6ec78c53bc56a"
+    Push-Location $wranglerDir
+    try {
+        $salida = & $wrangler pages deploy $destino --project-name knayvs --branch main --commit-dirty=true --commit-message $Mensaje 2>&1 | ForEach-Object { "$_" }
+        if ($LASTEXITCODE -ne 0) {
+            $salida | Select-Object -Last 8 | ForEach-Object { Write-Host $_ }
+            Write-Host "Cloudflare: no se pudo subir. Si dice que no hay sesion, ejecuta:"
+            Write-Host "  & '$wrangler' login --device --scopes account:read user:read pages:write"
+            $errores++
+        } else {
+            Write-Host "Cloudflare: listo. Ya se ve en https://knayvs.pages.dev/"
+        }
+    } finally {
+        Pop-Location
+    }
+}
+
+if ($errores) { exit 1 }
